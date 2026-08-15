@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account — Airport Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+  <form class="auth-card" id="registerForm">
+    <span class="brand-mark" aria-hidden="true">&#9992;</span>
+    <h1>Create account</h1>
+    <p class="auth-sub">Save your chat history across visits.</p>
+
+    <label for="name">Name</label>
+    <input type="text" id="name" required autocomplete="name">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" required autocomplete="email">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required minlength="6" autocomplete="new-password">
+
+    <div id="authError" class="auth-error" role="alert" hidden></div>
+
+    <button type="submit" class="btn-primary">Create account</button>
+    <p class="auth-alt">Already have an account? <a href="/login">Sign in</a></p>
+  </form>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('authError');
+      errorBox.hidden = true;
+      try {
+        await AuthModule.register(
+          document.getElementById('name').value,
+          document.getElementById('email').value,
+          document.getElementById('password').value
+        );
+        window.location.href = '/';
+      } catch (err) {
+        errorBox.textContent = err.message || 'Registration failed.';
+        errorBox.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Airport Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body">
+
+<div id="adminGate" class="admin-gate">
+  <form class="auth-card" id="adminLoginForm">
+    <span class="brand-mark" aria-hidden="true">&#9992;</span>
+    <h1>Admin sign in</h1>
+    <label for="aEmail">Email</label>
+    <input type="email" id="aEmail" required>
+    <label for="aPassword">Password</label>
+    <input type="password" id="aPassword" required>
+    <div id="adminError" class="auth-error" role="alert" hidden></div>
+    <button type="submit" class="btn-primary">Sign in</button>
+  </form>
+</div>
+
+<div id="adminApp" class="admin-app" hidden>
+  <header class="admin-header">
+    <span class="brand-mark" aria-hidden="true">&#9992;</span>
+    <h1>Admin Dashboard</h1>
+    <button id="adminLogout" class="btn-secondary">Log out</button>
+  </header>
+
+  <section class="stats-grid" id="statsGrid" aria-label="Dashboard statistics"></section>
+
+  <section class="admin-panel">
+    <h2>Manage data</h2>
+    <div class="entity-tabs" id="entityTabs">
+      <button data-entity="facilities" class="tab-btn active">Facilities</button>
+      <button data-entity="restaurants" class="tab-btn">Restaurants</button>
+      <button data-entity="shops" class="tab-btn">Shops</button>
+      <button data-entity="airlines" class="tab-btn">Airlines</button>
+      <button data-entity="hotels" class="tab-btn">Hotels</button>
+      <button data-entity="faqs" class="tab-btn">FAQs</button>
+      <button data-entity="announcements" class="tab-btn">Announcements</button>
+      <button data-entity="transportation" class="tab-btn">Transportation</button>
+    </div>
+    <div class="table-wrap">
+      <table id="entityTable">
+        <thead><tr id="entityTableHead"></tr></thead>
+        <tbody id="entityTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="admin-panel">
+    <h2>Recent feedback</h2>
+    <div class="table-wrap">
+      <table id="feedbackTable">
+        <thead><tr><th>Rating</th><th>Comment</th><th>Date</th></tr></thead>
+        <tbody id="feedbackTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

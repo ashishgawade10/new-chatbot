@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ airport_name }} — Airport Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#9992;</span>
+      <span class="brand-name">{{ airport_name }}</span>
+    </div>
+
+    <button class="btn-new-chat" id="newChatBtn">+ New chat</button>
+
+    <nav class="side-nav" aria-label="Quick sections">
+      <button class="side-nav-item" data-prompt="What flights are arriving soon?">Flights</button>
+      <button class="side-nav-item" data-prompt="What facilities are available?">Facilities</button>
+      <button class="side-nav-item" data-prompt="Show me restaurants">Restaurants</button>
+      <button class="side-nav-item" data-prompt="Hotels near the airport">Hotels</button>
+      <button class="side-nav-item" data-prompt="What transportation options are available?">Transportation</button>
+      <button class="side-nav-item" data-prompt="Today's airport announcements">Airport info</button>
+    </nav>
+
+    <div class="side-history">
+      <div class="side-history-label">Recent chats</div>
+      <ul id="historyList" class="history-list"></ul>
+    </div>
+
+    <div class="side-footer">
+      <a href="/login" id="authLink" class="side-footer-link">Sign in</a>
+    </div>
+  </aside>
+
+  <main class="chat-main">
+    <header class="chat-header">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+      <div class="header-title">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Airport Assistant</span>
+      </div>
+      <div class="header-right" id="userBadge"></div>
+    </header>
+
+    <section class="chat-window" id="chatWindow" aria-live="polite">
+      <div class="welcome" id="welcomeScreen">
+        <h1>Welcome to {{ airport_name }} Assistant</h1>
+        <p>How can I help you today?</p>
+        <div class="quick-grid">
+          <button class="quick-btn" data-prompt="Find a gate">Find a Gate</button>
+          <button class="quick-btn" data-prompt="What is the status of my flight?">Flight Status</button>
+          <button class="quick-btn" data-prompt="Show me restaurants">Restaurants</button>
+          <button class="quick-btn" data-prompt="What facilities are available?">Facilities</button>
+          <button class="quick-btn" data-prompt="Hotels near the airport">Hotels</button>
+          <button class="quick-btn" data-prompt="How do I reach the airport?">Transportation</button>
+          <button class="quick-btn" data-prompt="Where is the baggage claim?">Airport Map</button>
+          <button class="quick-btn" data-prompt="What is the weather at the airport?">Weather</button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="typing-indicator" id="typingIndicator" hidden>
+        <span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <form class="chat-input-bar" id="chatForm">
+      <input
+        type="text"
+        id="chatInput"
+        name="message"
+        placeholder="Ask about gates, facilities, restaurants, flights..."
+        autocomplete="off"
+        aria-label="Type your message"
+      />
+      <button type="button" id="locationBtn" class="icon-btn" title="Use my location" aria-label="Use my location">&#128205;</button>
+      <button type="submit" class="send-btn" aria-label="Send message">Send</button>
+    </form>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+<script src="{{ url_for('static', filename='js/location.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
